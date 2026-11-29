@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View, Pressable } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 
 export default function HomeScreen() {
   const [likes, setLikes] = useState(0);
@@ -12,12 +12,12 @@ export default function HomeScreen() {
         <Text style={styles.name}>Dilnaz:)</Text>
 
         <Text style={styles.likes}>Likes: {likes}</Text>
-        
-        <Pressable 
-          onPress={() => setLikes(likes + 1)} 
+
+        <Pressable
+          onPress={() => setLikes(likes + 1)}
           style={({ pressed }) => [
             styles.button,
-            pressed && styles.buttonPressed
+            pressed && styles.buttonPressed,
           ]}
         >
           <Text style={styles.buttonText}>Like</Text>
@@ -28,7 +28,16 @@ export default function HomeScreen() {
             <Text style={styles.buttonText}>Events</Text>
           </Pressable>
         </Link>
-        
+
+        <Pressable
+          onPress={() => router.push('/account')}
+          style={({ pressed }) => [
+            styles.button,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={styles.buttonText}>Account</Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -37,7 +46,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb', 
+    backgroundColor: '#f9fafb',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
