@@ -1,16 +1,23 @@
+import { memo } from 'react';
 import { Pressable, Text, StyleSheet } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Animated, { FadeIn, FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import type { CampusEvent } from '../data/events';
 
-type Props = {
+type EventRowProps = {
   event: CampusEvent;
-  onPress: () => void;
-  onToggleSaved: () => void;
-  isSaved: boolean;
+  saved: boolean;
+  onOpen: (id: number) => void;
+  onToggleSaved: (id: number) => void;
 };
 
-export function EventRow({ event, onPress, onToggleSaved, isSaved }: Props) {
+export const EventRow = memo(function EventRow({
+  event,
+  saved,
+  onOpen,
+  onToggleSaved,
+}: EventRowProps) {
+
   return (
     <Animated.View
       style={styles.rowWrapper}
@@ -25,20 +32,20 @@ export function EventRow({ event, onPress, onToggleSaved, isSaved }: Props) {
         renderRightActions={(_progress, _translation, swipeable) => (
           <Pressable
             onPress={() => {
-              onToggleSaved();
+              onToggleSaved(event.id);
               swipeable.close();
             }}
             style={styles.action}
           >
             <Text style={styles.actionText}>
-              {isSaved ? 'Unsave' : 'Save'}
+              {saved ? 'Unsave' : 'Save'}
             </Text>
           </Pressable>
         )}
       >
         <Pressable
-          onPress={onPress}
-          onLongPress={onToggleSaved}
+          onPress={() => onOpen(event.id)}
+          onLongPress={() => onToggleSaved(event.id)}
           style={({ pressed }) => [
             styles.card,
             pressed && styles.cardPressed,
@@ -50,7 +57,7 @@ export function EventRow({ event, onPress, onToggleSaved, isSaved }: Props) {
             {event.date} — {event.place}
           </Text>
 
-          {isSaved && (
+          {saved && (
             <Animated.Text entering={ZoomIn} style={styles.saved}>
               ★ Saved
             </Animated.Text>
@@ -59,7 +66,7 @@ export function EventRow({ event, onPress, onToggleSaved, isSaved }: Props) {
       </Swipeable>
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   rowWrapper: {
